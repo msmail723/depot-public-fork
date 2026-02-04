@@ -16,9 +16,9 @@ Students will work in **groups of 4**. Each group selects **one topic** and comp
 
 **Group members (add your names here):**
 
-| Student 1 | Student 2 | Student 3 | Student 4 |
-|-----------|-----------|-----------|-----------|
-|           |           |           |           |
+| Student 1    | Student 2      | Student 3  | Student 4   |
+|-----------   |-----------     |----------- |-----------  |
+|MOUGARI Abdel |Massinissa SMAIL|HEDDADI Reda| ZABOUR Sofia|
 
 ---
 
