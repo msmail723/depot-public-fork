@@ -18,46 +18,11 @@ Students will work in **groups of 4**. Each group selects **one topic** and comp
 
 | Student 1    | Student 2      | Student 3  | Student 4   |
 |-----------   |-----------     |----------- |-----------  |
-|MOUGARI Abdel |Massinissa SMAIL|HEDDADI Reda| ZABOUR Sofia|
+|MOUGARI Abdel |SMAIL Massinissa|HEDDADI Reda| ZABOUR Sofia|
 
 ---
 
 ## Project Topics
-
-### **Topic 1 – High Utility Itemset Mining (HUIM) via Declarative Modeling**
-
-**Objective:**  
-Study and model the HUIM problem using a declarative approach with ChocoMining.  
-
-**Tasks:**
-- **Part 1 – Modeling (ChocoMining)**  
-  - Implement a HUIM model using ChocoMining  
-  - Define items, utilities, and the minimum utility threshold  
-  - Ensure the model correctly enumerates high-utility itemsets  
-  - [ChocoMining link](https://gitlab.com/chaver/choco-mining)
-
-- **Part 2 – Experimental Evaluation**  
-  - Compare your declarative HUIM model with state-of-the-art specialized algorithms from SPMF  
-  - Use benchmark datasets: [SPMF datasets](https://www.philippe-fournier-viger.com/spmf/index.php?link=datasets.php)  
-  - Evaluate performance: runtime, number of patterns, scalability  
-  - [SPMF link](https://www.philippe-fournier-viger.com/spmf/)
-
-- **Part 3 – User Constraints**  
-  - Design and add user-defined constraints (item inclusion/exclusion, size limits, utility bounds)  
-  - Study their impact on performance and solution space  
-  - Compare declarative vs. specialized approaches under constraints  
-
-- **Bonus 1 – SAT-based Approach**  
-  - Model HUIM (or a constrained variant) using SAT or MaxSAT  
-  - Compare SAT-based solving with ChocoMining and SPMF  
-  - Discuss strengths and limitations of SAT vs. CP vs. specialized algorithms  
-  - [Paper link](https://hal.science/hal-03466365v1)
-
-- **Bonus 2 – Global Constraints (ChocoMining)**  
-  - Propose and implement a global HUIM constraint  
-  - Discuss expressiveness vs. efficiency  
-
----
 
 ### **Topic 2 – LLM-Based Synthetic Data for Pattern Mining**
 
