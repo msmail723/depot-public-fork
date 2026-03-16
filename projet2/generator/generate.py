@@ -59,6 +59,16 @@ class FIMGenerator:
                     base.update(p["itemset"])
             transactions.append(self._fill_transaction(base))
         self._rnd.shuffle(transactions)
+
+        # Guarantee every item appears at least once (fixes vocabulary coverage)
+        seen = set(i for t in transactions for i in t)
+        missing = [int(i) for i in self.items if i not in seen]
+        for item in missing:
+            idx = self._rnd.randint(0, len(transactions) - 1)
+            t = set(transactions[idx])
+            t.add(item)
+            transactions[idx] = sorted(t)
+
         return transactions
 
     def generate(self) -> list:
@@ -157,9 +167,21 @@ class HUIMGenerator(FIMGenerator):
                 "measured_utility": int(util),
             })
 
+        # Also measure FIM patterns so groundtruth_check works on HUIM datasets
+        flat = [items for items, _, _ in transactions]
+        fim_patterns = []
+        for p in self.patterns:
+            measured = self.measure_support(flat, p["itemset"])
+            fim_patterns.append({
+                "itemset": p["itemset"],
+                "target_support": p["target_support"],
+                "measured_support": round(measured, 4),
+            })
+
         with open(gt_path, "w") as f:
             json.dump({
                 "format": "huim",
+                "patterns": fim_patterns,
                 "huis": gt_huis,
                 "profit_table": {str(k): v for k, v in self.profits.items()},
             }, f, indent=2)
