@@ -61,7 +61,7 @@ def structural_check(transactions: list, config: dict) -> dict:
 
     def check(actual, target, tol):
         err = abs(actual - target) / max(abs(target), 1e-9) * 100
-        return {"target": target, "actual": round(actual, 4), "error_pct": round(err, 2), "ok": err < tol * 100}
+        return {"target": target, "actual": round(actual, 4), "error_pct": round(err, 2), "ok": bool(err < tol * 100)}
 
     return {
         "num_transactions": check(n, n_target, 0.01),
@@ -125,11 +125,11 @@ def groundtruth_check(transactions: list, gt_path: Path) -> dict:
             "target_support": target,
             "measured_support": round(measured, 4),
             "absolute_error": round(err, 4),
-            "ok": err < 0.05,
+            "ok": bool(err < 0.05),
         })
 
     recall = sum(1 for r in results if r["ok"]) / len(results) if results else None
-    return {"patterns": results, "recall": round(recall, 3) if recall is not None else None, "recall_ok": recall >= 0.80 if recall is not None else False}
+    return {"patterns": results, "recall": round(recall, 3) if recall is not None else None, "recall_ok": bool(recall >= 0.80) if recall is not None else False}
 
 
 def huim_utility_check(transactions: list, gt_path: Path) -> Optional[dict]:
@@ -169,6 +169,46 @@ def huim_utility_check(transactions: list, gt_path: Path) -> Optional[dict]:
     }
 
 
+def profit_distribution_check(gt_path: Path) -> dict:
+    if not gt_path.exists():
+        return {}
+    with open(gt_path) as f:
+        gt = json.load(f)
+    pt = {int(k): v for k, v in gt.get("profit_table", {}).items()}
+    if not pt:
+        return {}
+    profits = sorted(pt.values(), reverse=True)
+    total = sum(profits)
+    if total == 0:
+        return {}
+    top_n = max(1, len(profits) // 10)
+    share = sum(profits[:top_n]) / total
+    return {"top_10pct_share": round(share, 3), "passes_80_20": bool(share > 0.60)}
+
+
+def decoupling_table(transactions: list, gt_path: Path, freq_thresh: float = 0.10) -> dict:
+    if not gt_path.exists() or not transactions or not isinstance(transactions[0], tuple):
+        return {}
+    with open(gt_path) as f:
+        gt = json.load(f)
+    pt = {int(k): v for k, v in gt.get("profit_table", {}).items()}
+    n = len(transactions)
+    items = set(i for t, _, _ in transactions for i in t)
+    sup = {i: sum(1 for t, _, _ in transactions if i in t) / n for i in items}
+    unit_profit = {i: pt.get(i, 0) for i in items}
+    profit_thresh = sum(unit_profit.values()) / max(len(unit_profit), 1)
+    A = sum(1 for i in items if sup[i] >= freq_thresh and unit_profit[i] >= profit_thresh)
+    B = sum(1 for i in items if sup[i] <  freq_thresh and unit_profit[i] >= profit_thresh)
+    C = sum(1 for i in items if sup[i] >= freq_thresh and unit_profit[i] <  profit_thresh)
+    D = sum(1 for i in items if sup[i] <  freq_thresh and unit_profit[i] <  profit_thresh)
+    return {
+        "A_frequent_hui": A, "B_rare_hui": B,
+        "C_frequent_cheap": C, "D_rare_cheap": D,
+        "non_trivial": bool(B > 0 and C > 0),
+        "freq_thresh": freq_thresh, "profit_thresh": int(profit_thresh),
+    }
+
+
 def validate(dataset_path: str, config_path: str, gt_path: Optional[str], is_huim: bool) -> dict:
     path = Path(dataset_path)
     cfg_path = Path(config_path)
@@ -188,6 +228,8 @@ def validate(dataset_path: str, config_path: str, gt_path: Optional[str], is_hui
 
     if is_huim:
         report["huim_utility"] = huim_utility_check(transactions, gt)
+        report["profit_dist"]  = profit_distribution_check(gt)
+        report["decoupling"]   = decoupling_table(transactions, gt)
 
     return report
 
@@ -223,6 +265,20 @@ def print_report(report: dict):
         print(f"  Profit table integrity: {'OK' if hu['profit_integrity_ok'] else 'FAIL'}")
         for r in hu.get("hui_measures", []):
             print(f"  {r['itemset']}: freq={r['frequency']}, utility={r['utility']} (target={r['target_utility']})")
+
+    if report.get("profit_dist"):
+        pd_ = report["profit_dist"]
+        print(f"\n[Profit Distribution 80/20]")
+        print(f"  Top 10% items share: {pd_['top_10pct_share']} (>0.60: {pd_['passes_80_20']})")
+
+    if report.get("decoupling"):
+        dc = report["decoupling"]
+        print(f"\n[Decoupling Table] (freq_thresh={dc['freq_thresh']}, profit_thresh={dc['profit_thresh']})")
+        print(f"  A (frequent+HUI):   {dc['A_frequent_hui']}")
+        print(f"  B (rare+HUI):       {dc['B_rare_hui']}")
+        print(f"  C (frequent+cheap): {dc['C_frequent_cheap']}")
+        print(f"  D (rare+cheap):     {dc['D_rare_cheap']}")
+        print(f"  Non-trivial (B>0 and C>0): {dc['non_trivial']}")
 
 
 def main():
