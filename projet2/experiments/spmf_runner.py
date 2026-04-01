@@ -7,7 +7,7 @@ from copy import deepcopy
 sys.path.insert(0, str(Path(__file__).parent.parent / "generator"))
 from generate import FIMGenerator, HUIMGenerator
 
-SPMF = Path(__file__).parent.parent / "ML_Projet" / "spmf.jar"
+SPMF = Path(__file__).parent.parent / "spmf.jar"
 OUT  = Path(__file__).parent.parent / "results" / "tables"
 
 BASE_FIM = {

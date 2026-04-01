@@ -10,7 +10,7 @@ sys.path.insert(0, str(Path(__file__).parent.parent / "generator"))
 from generate import FIMGenerator, HUIMGenerator
 from validate import structural_check, statistical_check, groundtruth_check, decoupling_table
 
-SPMF  = Path(__file__).parent.parent / "ML_Projet" / "spmf.jar"
+SPMF  = Path(__file__).parent.parent / "spmf.jar"
 OUT   = Path(__file__).parent.parent / "results" / "tables"
 DSETS = Path(__file__).parent.parent / "datasets"
 

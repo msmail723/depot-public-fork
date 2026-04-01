@@ -27,14 +27,17 @@
   },
   "classical": {
     "n_transactions": 100,
-    "elapsed_s": 0.015,
+    "elapsed_s": 0.023,
     "alpha": 1.525,
     "alpha_ok": true,
     "r2": 0.881,
     "skewness": 1.937,
     "right_skewed": true,
     "avg_length_err": 10.0,
-    "avg_length_ok": false
+    "avg_length_ok": false,
+    "recall": 1.0,
+    "n_patterns": 327,
+    "spmf_ms": 1177
   },
   "llm": {
     "minimal": {
@@ -47,7 +50,10 @@
       "right_skewed": false,
       "avg_length_err": 0.0,
       "avg_length_ok": true,
-      "dat_path": "C:\\Users\\mouga\\Desktop\\ml_project\\projet2\\datasets\\llm\\llm_minimal.dat"
+      "dat_path": "C:\\Users\\mouga\\Desktop\\ml_project\\projet2\\datasets\\llm\\llm_minimal.dat",
+      "recall": 0.5,
+      "n_patterns": 110,
+      "spmf_ms": 884
     },
     "narrative": {
       "n_transactions": 131,
@@ -59,7 +65,10 @@
       "right_skewed": false,
       "avg_length_err": 56.18,
       "avg_length_ok": false,
-      "dat_path": "C:\\Users\\mouga\\Desktop\\ml_project\\projet2\\datasets\\llm\\llm_narrative.dat"
+      "dat_path": "C:\\Users\\mouga\\Desktop\\ml_project\\projet2\\datasets\\llm\\llm_narrative.dat",
+      "recall": 1.0,
+      "n_patterns": 3495,
+      "spmf_ms": 664
     },
     "fewshot": {
       "n_transactions": 112,
@@ -71,7 +80,10 @@
       "right_skewed": false,
       "avg_length_err": 71.43,
       "avg_length_ok": false,
-      "dat_path": "C:\\Users\\mouga\\Desktop\\ml_project\\projet2\\datasets\\llm\\llm_fewshot.dat"
+      "dat_path": "C:\\Users\\mouga\\Desktop\\ml_project\\projet2\\datasets\\llm\\llm_fewshot.dat",
+      "recall": 1.0,
+      "n_patterns": 4095,
+      "spmf_ms": 594
     },
     "iterative": {
       "n_transactions": 98,
@@ -83,7 +95,10 @@
       "right_skewed": true,
       "avg_length_err": 58.37,
       "avg_length_ok": false,
-      "dat_path": "C:\\Users\\mouga\\Desktop\\ml_project\\projet2\\datasets\\llm\\llm_iterative.dat"
+      "dat_path": "C:\\Users\\mouga\\Desktop\\ml_project\\projet2\\datasets\\llm\\llm_iterative.dat",
+      "recall": 1.0,
+      "n_patterns": 32767,
+      "spmf_ms": 744
     }
   }
 }
